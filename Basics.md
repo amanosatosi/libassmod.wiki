@@ -1,6 +1,6 @@
 # Basics (Read First)
 
-[[Home]] · **[[All Tags|All-Tags]]** · [[Typesetting|Tags-for-Typesetting]] · [[KFX|Tags-for-KFX]] · [[Other Stuff|Other-Stuff]]
+[Home](https://github.com/amanosatosi/libassmod/wiki/Home) · **[All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags)** · [Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff)
 
 Before all the new tags, please read this. A lot of Mangetsu's features reuse the same numbering, paint channels, and behavior, so explaining them twenty different times would make this wiki longer than a seasonal anime's production credits.
 
@@ -13,6 +13,14 @@ Mangetsu is **an ASS renderer**, not a new subtitle file format(yet). Most ordin
 ## Shared rules
 
 Before the hundreds of other tags, here are the conventions that show up absolutely everywhere. Otherwise the wiki will sound like I'm saying the same thing eleven times.
+
+## Reusable style defaults and expressions
+
+Use `mangetsu-style` Comment metadata to set extended defaults once per ASS style. Ordinary ASS style values and native defaults are applied first, then extended style metadata, Actor Colorcoding (if applicable), and inline overrides. See [Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions) for supported properties and reset rules.
+
+Numeric expressions let supported tags calculate values from event duration and baseline layout. For example, `\t(10%,-10%,\blur5)` and `\bord($height/20)`. See [Numeric Expressions](https://github.com/amanosatosi/libassmod/wiki/Numeric-Expressions). Percent timing applies to `\t` time arguments, not every numeric tag.
+
+Varying RGB gradients require a compatible RGBA rendering host. Legacy ASS image masks provide solid fallback paint. Modern drawing mode may display as literal path text on older renderers.
 
 ## Native multiple-border numbering
 
@@ -32,7 +40,7 @@ The general form is `\NbSUFFIX`, where `N` is 1–10. Examples:
 
 ### Why `\3a` affects all borders on purpose
 
-yeah... this is just mainly for my workflow. i use transparency for in-mind lines/italics instead of using italics(kinda werid in burmese ngl). so when i use multi-border with [[Colorcoding]], i just want things to work out instead of making many styles or names for those. and that why \3a applies to every single borders. \1ba should work for only first border.
+yeah... this is just mainly for my workflow. i use transparency for in-mind lines/italics instead of using italics(kinda werid in burmese ngl). so when i use multi-border with [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding), i just want things to work out instead of making many styles or names for those. and that why \3a applies to every single borders. \1ba should work for only first border.
 
 ```ass
 {\3a&H80&}I didn't say that out loud...
@@ -59,7 +67,7 @@ A BorderStyle=4 background may have up to ten **box-border** rings.
 
    `\pgrdalpha` is the **alpha counterpart** of positioned gradients: one **fixed video-frame opacity mask** for text and its non-box artwork. It also affects native text borders, shadows, drawings and other eligible painted text, but **not** background boxes or chat panels.
 
-The positioned color fields and opacity mask also work inside `\t(...)`. You can animate the rectangle itself, its angle and its colors or alpha stops. Moving the subtitle doesn't automatically move that rectangle. See [[All Tags|All-Tags]].
+The positioned color fields and opacity mask also work inside `\t(...)`. You can animate the rectangle itself, its angle and its colors or alpha stops. Moving the subtitle doesn't automatically move that rectangle. See [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags).
 
 ## Named colors
 
@@ -94,7 +102,7 @@ For `\pos` and directional relative movement, the sign tells you **which way to 
 {\pos(500,500)\pos(~-50,~-30)}Final position: (450,530)
 ```
 
-**Absolute** `\pos(x,y)` still uses normal ASS screen coordinates. Only eligible **relative** operands use directional signs. And no, `~+5` isn't an instruction to make the subtitle go down merely because the screen's Y axis points that way. See [[All Tags|All-Tags]] for eligible tags and resets.
+**Absolute** `\pos(x,y)` still uses normal ASS screen coordinates. Only eligible **relative** operands use directional signs. And no, `~+5` isn't an instruction to make the subtitle go down merely because the screen's Y axis points that way. See [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) for eligible tags and resets.
 
 ## alpha values in just numbers.
 
@@ -118,4 +126,4 @@ But **inside `{...}`**, `\N` does **not** make a rendered line break. You can us
 
 This still renders **one line**. It's especially handy for long KFX or motion-tracking blocks. An editor can choose to display the separators nicely, but `\N` doesn't magically change every editor's layout. Keep a real `\N` **outside** an override block whenever you actually want the subtitle on a new line.
 
-**Next:** [[All Tags|All-Tags]] · [[Tags Good for Typesetting|Tags-for-Typesetting]] · [[Tags Good for KFX|Tags-for-KFX]]
+**Next:** [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Tags Good for Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [Tags Good for KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX)

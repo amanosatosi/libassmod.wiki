@@ -1,6 +1,6 @@
 # Colorcoding
 
-[[Home]] · [[Basics (Read First)|Basics]] · [[All Tags|All-Tags]] · [[Other Stuff|Other-Stuff]]
+[Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff)
 
 you know what's annoying? making the same border settings for every single dialogue line. or making twenty Styles just because one character needs a different border. or copying the whole multiborder tag block and then realizing you forgot to change one line.
 
@@ -20,7 +20,7 @@ That's it. `\3a` affects all native text borders, intentionally. If you want to 
 
 ## Put the defaults at the start of [Events]
 
-Use actual **Comment** events, not Dialogue events that happen to be invisible. The block goes straight after `Format:` in `[Events]`:
+For static Mangetsu Colorcoding, use actual **Comment** events. For timed appearances, use the separate Dialogue carrier syntax described in [Timed Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Timed-Colorcoding). The block goes straight after `Format:` in `[Events]`:
 
 ```ass
 [Events]
@@ -38,7 +38,7 @@ The important details:
 - **Effect:** `mangetsu-colorcoding`.
 - **Name:** the actor whose appearance you're defining.
 - **Text:** the appearance tags in `{...}`.
-- **Placement:** contiguous at the *top* of `[Events]`. The first event that isn't a matching metadata Comment ends the block.
+- **Placement:** contiguous at the *top* of `[Events]`. The block can also include `mangetsu-style` Comments and supported Dialogue carriers. The first ordinary event ends the initial metadata block.
 
 Yes, `Comment` events are normally ignored for rendering. That's useful here: old players don't suddenly render the metadata as visible dialogue.
 
@@ -87,10 +87,14 @@ Dialogue: 0,0:00:07.00,0:00:09.00,Default,Miku,0,0,0,,{\3a&H80&\2ba&H20&}Except 
 
 You don't have to repeat the border sizes or colors, because those came from Miku's metadata. `\3a` only affects **text outlines**, not BS4 box-border rings or the text fill. Use `\1a` if you also want the actual letters transparent.
 
+## Timed appearances and extended styles
+
+A character can change colors while the same dialogue is visible. [Timed Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Timed-Colorcoding) explains timed Dialogue carriers, source-order precedence and style whitelists. [Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions) explains how to set extended defaults on an existing ASS style before applying the actor patch. Inline overrides still win for the properties they specify.
+
 ## One practical warning
 
 Your actor metadata is part of the ASS file. Some conversions remove Comment events. If those comments disappear, the defaults disappear too. Keep the original ASS and check the file after exporting or converting it.
 
 And that's Colorcoding. One place to change a character's appearance instead of editing a hundred dialogue lines. That's the point.
 
-**Next:** [[Basics (Read First)|Basics]] · [[All Tags|All-Tags]] · [[Tags Good for Typesetting|Tags-for-Typesetting]]
+**Next:** [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Tags Good for Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting)

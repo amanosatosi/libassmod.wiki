@@ -1,8 +1,8 @@
 # All Tags
 
-[[← Basics (Read First)|Basics]] · [[Home]] · [[Typesetting picks|Tags-for-Typesetting]] · [[KFX picks|Tags-for-KFX]] · [[Other Stuff|Other-Stuff]] · [[Colorcoding]]
+[← Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Typesetting picks](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [KFX picks](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff) · [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)
 
-**If you skipped [[Basics (Read First)|Basics]], go back and read it first.** This is the giant tag reference. It assumes you already know ASS BGR colors, inverse alpha, numbered borders, and why `\3a` intentionally affects the whole outline stack.
+**If you skipped [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics), go back and read it first.** This is the giant tag reference. It assumes you already know ASS BGR colors, inverse alpha, numbered borders, and why `\3a` intentionally affects the whole outline stack.
 
 The format is inspired by [VSFilterMod's New Tags wiki](https://github.com/computerfan/VSFilterMod/wiki/New-Tags): each family tells you **what to type, what it does, and what breaks or has limits**. I've grouped similar tags so you don't have to scroll past ten nearly identical border entries.
 
@@ -15,17 +15,23 @@ The format is inspired by [VSFilterMod's New Tags wiki](https://github.com/compu
 | Four-corner, multistop or positioned gradients | `\vc`, `\va`, `\grd`, `\1gra`, `\Npgrd`, `\Nbpgrd`, `\pgrdalpha` |
 | Ten text outlines | `\Nbs`, `\Nbc`, `\Nba`, `\Nbgrd`, `\Nbblur` |
 | Gradient background boxes | `\bs4`, `\boxp`, `\boxr`, `\4grd`, `\Nbbgrd` |
-| Furigana | `<base\|reading\|opposite>`, `\furis`, `\furichangepos` |
+| Furigana | `<base\|reading\|opposite>`, `\furis`, `\furim`, `\furichangepos` |
 | Motion/warping | `\pos` inside `\t`, `\scale`, `\distort`, `\wtan`, `\clippos` |
 | Curved and vertical text | `\ct`, `\ctan`, `\ctx`, `\cty`, `\vert` |
-| Multi-column layout | `\col`, `\colan`, `\colsp` |
-| Karaoke paint | `\3sc`, `\3svc`, `\3sgrd`, `\kO` |
+| Multi-column layout | `\col1`–`\col10`, `\colan`, `\colsp` |
+| Karaoke paint | `\1bsc`–`\10bsc`, `\3svc`, `\3sgrd`, `\kO` |
+| Modern drawings | `\draw1`, `\draw0`, `q`, `a`, hole and knockout commands |
+| Decoration styling | `\ule`, `\sle`, `\ut`, `\st` and related tags |
+| Perspective | `\mpersp` |
+| Gradient wipes and contour directions | `\grds`, `\grdsd`, `iso`, `osi` |
+| Arithmetic and reusable timing | `$width`, `$height`, `$dur`, `\t(10%,-10%,...)` |
+| Extended style and timed actor metadata | `mangetsu-style`, `OBRCC`, `OBRCCS`, `OBRS` |
 | Colored characters and Polka dots | `\cyc`, `\Nbcyc`, `\polc`, `\zpol` |
 | Native phone chats | `\chatmode`, `\msg`, `\msgtime`, `\msgleft`, `\readmark` |
 | Timed scrolling | `\scroll`, `\scrollt`, `\scrollsl`, `\scroll0` |
 | Images and blend modes | `\img`, `\blend` |
-| Actor styling defaults | `mangetsu-colorcoding` Comment metadata — [[Colorcoding]] |
-| Furigana, multiborder details, special karaoke, random outlines and other helpers | [[Other Stuff|Other-Stuff]] |
+| Actor styling defaults | `mangetsu-colorcoding` Comment metadata — [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding) |
+| Furigana, multiborder details, special karaoke, random outlines and other helpers | [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff) |
 
 **Convenient alpha reminder:** `\3a` affects **every native text border**, on purpose — useful when colorcoding provides the entire multiborder style but one italic thought line should have softer outlines. `\Nba` is for changing one particular ring. This doesn't mean `\3a` changes the text fill or all BS4 box rings.
 
@@ -244,7 +250,7 @@ Box rings do **not** inherit the box fill gradient automatically. A box ring wit
 
 ### Resets, precedence, animation
 
-Color and alpha are independent. A later solid color replaces only the color gradient on that paint face; alpha doesn't get thrown away unless you explicitly change alpha too. `\r` / `\rStyleName` restore the relevant style paint. Empty `()` and inline `0` reset the corresponding Mangetsu gradient. Bad syntax should preserve the last valid paint rather than partially applying garbage.
+Color and alpha are independent. A later solid color replaces only the color gradient on that paint face; alpha doesn't get thrown away unless you explicitly change alpha too. `\r` / `\rStyleName` restore the relevant style paint. Empty `()` and inline `0` reset the corresponding Mangetsu gradient, restoring inherited paint when configured (positioned resets require a current positioned source). Bad syntax should preserve the last valid paint rather than partially applying garbage.
 
 `\t(...)` can animate vector gradients, Mangetsu gradient angles, stops, alpha, and the supported box gradient families. Different stop sets are reconciled using the renderer's stop-union rules; repeating a position is allowed.
 
@@ -350,6 +356,8 @@ The normal ASS opaque-box look has a problem for signs: rotate the text and the 
 | `\boxrN` | Corner radius in local script pixels |
 | `\boxpN` | Extra padding on all sides |
 | `\boxpxN`, `\boxpyN` | Additional horizontal/vertical padding |
+| `\boxp(l,r,t,b)` | Independent left, right, top, bottom padding |
+| `\boxpx(l,r)`, `\boxpy(t,b)` | Independent padding along each axis |
 | `\4c`, `\4a` | Solid background fill color and alpha |
 | `\4vc`, `\4va` | Four-corner background gradient |
 | `\4grd`, `\4gra` | Attached multistop background gradient |
@@ -426,7 +434,8 @@ Escaping exists: `\|\` is a literal pipe *inside a candidate group*. `<ABC\|\DEF
 | `\furisxN` | Reading X size % | `50` |
 | `\furisyN` | Reading Y size % | `50` |
 | `\furifspN` | Extra spacing between reading glyphs | `0` |
-| `\furipos(x,y)` | Manual reading offset | Automatic |
+| `\furim(x,y)`, `\furim()` | Attachment-relative reading margins / restore style | Implicit zero |
+| `\furipos(x,y)` | Legacy physical-axis reading offset | Automatic |
 | `\furiap0`, `\furiap1` | Extra automatic reading gap | `1` |
 | `\furiplaceauto0`, `\furiplaceauto1` | Special outward placement on exactly two lines | `0` |
 | `\furichangepos0/1/2` | Vertical collision/spacing policy | `0` |
@@ -434,15 +443,13 @@ Escaping exists: `\|\` is a literal pipe *inside a candidate group*. `<ABC\|\DEF
 
 `\furis45` means **45%**, not a literal 45-pixel font size. `\furisx` and `\furisy` adjust its axes independently. `\furifsp` works like `\fsp`, but only for the reading.
 
-#### Manual positioning
+#### Reading margins (recommended) and manual positioning
 
 ```ass
-{\furis45\furipos(0,3)}<明日|あした>
+{\furis45\furim(0,3)}<明日|あした>
 ```
 
-Positive Y in `\furipos` moves ordinary reading *up*; negative moves it down. A strong enough negative offset can choose the lower side. Minimum visual clearance still applies, so you can't force the marks into the base glyph accidentally. The third-field gyaku-furi stays on the opposite side.
-
-`\furipos` takes priority over the extra automatic gap. Bare `\furipos` clears its manual offset. `\furiap1` (default) adds 4% of base font size as extra auto gap; `\furiap0` removes the extra gap, **not** the minimum collision clearance.
+X moves along the reading (right horizontally, down vertically). Positive Y increases distance from the base on the resolved attachment side; negative Y permits overlap. `\furim` supports fractional values, expressions, relative operands and animation. Explicit margins, including `(0,0)`, take precedence over `\furipos` regardless of order. `\furim()` restores the style value and its explicit/implicit status. With implicit margins, `\furipos(x,y)` remains available: positive X goes right, positive Y up. `\furipos()` restores the position fallback. `\furiap` controls the additional automatic gap, not the new margin axes. See [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins) for all attachment cases.
 
 #### Outward two-line placement
 
@@ -514,7 +521,7 @@ Use `\ta` to align individual logical lines, including lines on a curved path or
 {\an8\ta7}Left line\N{\ta5}Centered line\N{\ta9}Right line
 ```
 
-The **first valid `\ta` on each explicit `\N`-delimited line wins**. It even controls text *before* the tag on that line. Later tags don't change the decision; `\r` doesn't cancel it. A visually wrapped line shares its logical line's choice. Without `\ta`, the line inherits global `\tan` / `\an`.
+The **first valid `\ta` on each logical line wins**. It even controls preceding text on that line. Later valid tags on that line set the inherited alignment for following lines. The last selection persists across subsequent `\N` lines until changed; `\r` does not erase it. A visually wrapped line shares its logical line's choice. Before an explicit selection, the style's inherited `\ta` or global `\tan` / `\an` supplies the default. See [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates).
 
 ### Curved text: `\ct`
 
@@ -596,7 +603,7 @@ For status screens, game UI, or those signs with numbers that refuse to line up:
 
 | Tag | Purpose |
 | --- | --- |
-| `\col1`, `\col0` | Enter/leave native column layout |
+| `\col1`–`\col10`, `\col0` | Select independent column group / leave native column layout |
 | `\colan1`–`\colan9` | Horizontal alignment choice for a column (`1/4/7` left; `2/5/8` center; `3/6/9` right) |
 | `\colspN` | Column gap in script pixels |
 
@@ -604,7 +611,7 @@ For status screens, game UI, or those signs with numbers that refuse to line up:
 {\col1}HP|{\colan5\colsp24}:|{\colan6}504\NMP|:|80{\col0}
 ```
 
-The first defaults captured for a column win; later rows inherit their column's layout defaults. Different columns can carry separate fonts, colors and appearance settings. Changing a column's defaults in a later row won't replace the first ones.
+Active events in the same numbered group share the widest corresponding cells; other groups remain independent. Widths update when events enter or leave. The first defaults captured for a column win; later rows inherit their column's layout defaults. Different columns can carry separate fonts, colors and appearance settings. Changing a column's defaults in a later row won't replace the first ones.
 
 **Karaoke timing is ignored in semantic column mode.** Don't construct a table expecting each cell to act as a timed syllable.
 
@@ -616,7 +623,7 @@ The first defaults captured for a column win; later rows inherit their column's 
 - `\fscN`: unified/soft font-scale factor, in addition to `\fscx` and `\fscy`; **not** the same as `\scale`.
 - `\5c` / `\5a`: independent underline/strikeout color and alpha. `\5grd` / `\5gra`: gradient paint on those decorations.
 
-Mangetsu's font fallback/shaping preserves marks and handles underline/strikeout fallbacks for scripts and fonts that otherwise make the decoration look broken. Unicode decimal digits (including Burmese) are accepted in numeric fields. See [[Basics]].
+Mangetsu's font fallback/shaping preserves marks and handles underline/strikeout fallbacks for scripts and fonts that otherwise make the decoration look broken. Unicode decimal digits (including Burmese) are accepted in numeric fields. See [Basics](https://github.com/amanosatosi/libassmod/wiki/Basics).
 
 ---
 
@@ -782,9 +789,9 @@ These are counterparts to `\3c`, `\3vc`, and `\3grd`. They are *opt-in*. Without
 
 With `\k`, the waiting outline changes at the start of its segment. With `\kf`, the same progressive frontier splits ordinary fill and first-outline paint. Reversed-direction progressive karaoke keeps its logical sources matched. `\ko` still suppresses outlines while waiting, regardless of secondary outline paint.
 
-The three waiting-color tags replace one another as sources; later valid assignments win. The existing outline alpha remains the alpha channel, including gradient-alpha state where applicable. Bare `\3sc` clears the opt-in state; style resets also unset it.
+The three waiting-color tags replace one another as sources; later valid assignments win. The existing outline alpha remains the alpha channel, including gradient-alpha state where applicable. Bare `\3sc` restores the inherited waiting color or unsets it when absent; style resets restore the destination style defaults.
 
-**Numbered extra borders do not have waiting-outline color/gradient tags.** They retain active paint under `\k`/`\kf` and still hide under reveal mode. Don't invent `\2bsgrd` and expect a renderer to read your mind.
+**All ten native rings support flat waiting colors** via `\1bsc`–`\10bsc`; `\1bsc` aliases `\3sc`. They use the normal karaoke frontier, retain their own active alpha and do not enable disabled rings. Rich waiting gradients remain first-ring-only. Unconfigured rings keep active paint. `\ko` and `\kO` still hide rings as appropriate. See [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates).
 
 ### Reveal karaoke: uppercase `\kO`
 
@@ -805,7 +812,7 @@ Furigana groups follow the associated reading timing. Empty karaoke segments con
 
 The gradient is sampled over the intended paint surface, **then** the karaoke slice reveals/hides that paint. A progressive wipe should not turn each syllable into a new local gradient unless that is how the artist explicitly divided the events/paint state.
 
-Multiborder gradients and alpha, decorations, normal shadow, and supported layout geometry are all part of the final composed segment. The extra layers don't get arbitrary waiting paint, but `\kO` still suppresses them before reveal.
+Multiborder gradients and alpha, decorations, normal shadow, and supported layout geometry are all part of the final composed segment. Extra layers can have flat waiting colors, and `\kO` still suppresses them before reveal.
 
 Curved karaoke uses shaped-cluster advances along the path and rotates the inline wipe with the tangent. Native vertical progressive karaoke wipes top-to-bottom. Semantic columns ignore karaoke timing. See the relevant sections of this page.
 
@@ -1185,13 +1192,53 @@ For older extensions and reference examples, see [VSFilterMod's New Tags wiki](h
 
 This one is metadata rather than an override tag. Add a contiguous top block of `[Events]` `Comment` events with `Effect=mangetsu-colorcoding`; the `Name` is the actor and the `Text` is its default paint overrides. `mangetsu-colorcode-applied-styles` is the optional style whitelist.
 
-See **[[Colorcoding]]** for the actual format, inheritance rules, actor examples, and the multiborder `\3a` use case. The actor defaults are not fake Dialogue lines and should not be duplicated on every event.
+Timed Dialogue carriers are also supported; see [Timed Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Timed-Colorcoding). Extended style defaults use `mangetsu-style`; see [Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions). See **[Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)** for the actual format, inheritance rules, actor examples, and the multiborder `\3a` use case. The actor defaults are not fake Dialogue lines and should not be duplicated on every event.
+
+## New tag families and metadata
+
+The linked guides contain the syntax, examples and limitations for each newer family.
+
+| Tag / syntax | Description | Guide |
+| --- | --- | --- |
+| `\draw1`, `\draw0` | Start/end modern drawing | [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing) |
+| `q`, `a` | Quadratic Bézier and elliptical arc in modern drawings and vector clips | [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing) |
+| `hm`, `hn`, `hl`, `hb`, `hq`, `ha`, `hs`, `hp`, `hc` | Subtract geometry within a modern paint component | [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing) |
+| `km`, `kn`, `kl`, `kb`, `kq`, `ka`, `ks`, `kp`, `kc` | Knock out rendered pixels within a modern component | [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing) |
+| `\ule`, `\sle` | Extend active decoration to common horizontal line bounds | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ut`, `\st` | Decoration thickness | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\uy`, `\sy` | Decoration offset | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\upad`, `\spad` | Decoration end padding | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\urnd`, `\srnd` | Decoration corner radius | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\uc`, `\sc` | Decoration fill color | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ua`, `\sa` | Decoration fill alpha | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ugrd`, `\sgrd` | Decoration gradient | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ubord`, `\sbord` | Decoration border thickness | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ubc`, `\sbc` | Decoration border color | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\uba`, `\sba` | Decoration border alpha | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ushad`, `\sshad` | Decoration shadow | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ublur`, `\sblur` | Decoration blur | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\usep`, `\ssep` | Decoration outline separation | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\ulayer`, `\slayer` | Decoration rendering plane | [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) |
+| `\mpersp(u0,v0,u1,v1,u2,v2,u3,v3)` | Event-wide four-corner perspective | [Perspective](https://github.com/amanosatosi/libassmod/wiki/Perspective) |
+| `\mpersp()` | Restore identity | [Perspective](https://github.com/amanosatosi/libassmod/wiki/Perspective) |
+| `\furim(x,y)`, `\furim()` | Attachment-relative reading margins / restore default | [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins) |
+| `\grds`, `\Ngrds`, `\Ngras` | Global and numbered gradient slide widths | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `\Nbgrds`, `\Nbgas`, `\Nbbgrds`, `\Nbbgas` | Native and box-ring slide widths (ring-1 box aliases `\bbgrds`, `\bbgas`) | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `\Npgrds`, `\Nbpgrds`, `\pgrds`, `\pgrdalphas` | Positioned color and global alpha slide widths | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `\3sgrds`, `\3svcs` | Waiting first-outline slide width | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `\Nvcs`, `\Nvas`, `\vcs`, `\vas`, `\Nbvcs`, `\Nbvas`, `\Nbbvcs`, `\Nbbvas`, `\bbvcs`, `\bbvas` | Four-corner gradient slide aliases | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `\grdsd` | Independent global wipe direction | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `iso`, `osi` | Additional angle keywords for supported border gradients and slide direction | [Gradient Transitions](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients) |
+| `$start`, `$mid`, `$end`, `$dur`, `$width`, `$height`, `$left`, `$right`, `$center`, `$top`, `$bottom`, `$middle` | Numeric expression variables | [Numeric Expressions](https://github.com/amanosatosi/libassmod/wiki/Numeric-Expressions) |
+| `\t(10%,-10%,...)` | Event-duration percentage transform timing | [Numeric Expressions](https://github.com/amanosatosi/libassmod/wiki/Numeric-Expressions) |
+| `mangetsu-style` | Extended style metadata (Comment Effect, not an override tag) | [Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions) |
+| `OBRCC`, `OBRCCS`, `OBRS` | Timed actor/style metadata carriers (not override tags) | [Timed Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Timed-Colorcoding) |
 
 ## Additional parsing rules
 
 - **Named colors:** `$white`, `$shiro`, `$siro`, `$black`, `$kuro` in supported Mangetsu color positions. They're shortcuts, not general color-name lookup.
 - **Unicode decimal digits:** Numeric arguments, event times, relevant style and Script Info numeric fields accept Unicode `Nd` digits such as `၆၄၀`; hex color digits still use ASCII hex. Example: `{\pos(၆၄၀,၃၆၀)\scale၁၂၅}မြန်မာ`.
-- **Relative operands:** Nonnegative properties accept `+N`/`-N` relative adjustments. Signed properties require `~+N`/`~-N`, because `-20` must still mean an absolute negative value. For directional `\pos` movement: X `~+` is **right**, X `~-` is **left**, Y `~+` is **up**, Y `~-` is **down**. See [[Basics]].
+- **Relative operands:** Nonnegative properties accept `+N`/`-N` relative adjustments. Signed properties require `~+N`/`~-N`, because `-20` must still mean an absolute negative value. For directional `\pos` movement: X `~+` is **right**, X `~-` is **left**, Y `~+` is **up**, Y `~-` is **down**. See [Basics](https://github.com/amanosatosi/libassmod/wiki/Basics).
 - **Invisible override separators:** `\N` inside `{...}` doesn't render a line break. For example, `{\an5\N\pos(640,360)\N\bord4}Sign` remains one line. A normal `\N` outside an override block still breaks the line.
 - **Inherited classic ASS controls:** `\an`, `\pos`, `\move`, `\t`, `\clip`, `\iclip`, `\fs`, `\fn`, `\fscx`, `\fscy`, `\bord`, `\blur`, `\shad`, `\alpha`, `\r` and other standard tags still mean their normal ASS behaviors unless a section explains an extension. The goal of this page is to document Mangetsu's added and changed behavior, not reprint the entire ASS standard.
 
@@ -1199,6 +1246,6 @@ See **[[Colorcoding]]** for the actual format, inheritance rules, actor examples
 
 No VSFilterMod inline `\lua` extensions. There are no positioned alpha *per-layer* variants or positioned box-ring gradients; `\pgrdalpha` is the shared non-box opacity fade. Color cycling's palette isn't interpolated inside `\t`. Curved text with furigana, semantic columns or scrolling uses the normal flat layout for that combination. Semantic columns ignore karaoke timing. Vertical furigana **is supported**. Finally, don't assume that every old VSFilterMod template or every video player will give the exact same result.
 
-[[← Back to Basics (Read First)|Basics]] · [[Home]] · [[Tags Good for Typesetting|Tags-for-Typesetting]] · [[Tags Good for KFX|Tags-for-KFX]] · [[Other Stuff|Other-Stuff]] · [[Colorcoding]]
+[← Back to Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Tags Good for Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [Tags Good for KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff) · [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)
 
 ---

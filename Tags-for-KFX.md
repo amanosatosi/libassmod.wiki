@@ -1,12 +1,12 @@
 # Tags Good for KFX
 
-[[Home]] · [[Basics (Read First)|Basics]] · [[All Tags|All-Tags]] · [[Typesetting|Tags-for-Typesetting]] · [[Other Stuff|Other-Stuff]]
+[Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff)
 
 If you've ever opened an old VSFilterMod KFX template, you know the feeling. The script is cool. The effect is cool. The renderer is getting approximately one frame per sometime. 💀
 
 **This page is mainly inherited from VSFilterMod.** Mangetsu started as an attempt to make those old effects usable without killing the machine. The newer Mangetsu stuff is here too, but I'm not pretending I invented every tag in somebody else's KFX template.
 
-This is a list of things I'd actually use. [[All Tags|All-Tags]] has the full syntax and the annoying little rules.
+This is a list of things I'd actually use. [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) has the full syntax and the annoying little rules.
 
 ## Movement, because `\move` isn't the only possible path
 
@@ -72,7 +72,7 @@ The six-value `\distort` is the old form. Mangetsu also supports eight values fo
 {\blend(scr)}Screen
 ```
 
-Overlay, add, subtract, multiply, screen, difference, and other reference modes. These mix subtitle color with what's behind it rather than merely painting the same old color over everything. Some players will display normal alpha instead; preview **and** export before relying on them. [[All Tags|All-Tags]] has the complete modes and syntax.
+Overlay, add, subtract, multiply, screen, difference, and other reference modes. These mix subtitle color with what's behind it rather than merely painting the same old color over everything. Some players will display normal alpha instead; preview **and** export before relying on them. [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) has the complete modes and syntax.
 
 ## Mangetsu's own KFX painkillers
 
@@ -135,6 +135,14 @@ Overlapping position transforms have special combination rules, so preview inter
 
 Furigana can have karaoke timing inside its reading. With `\vert1`, progressive wipes follow the vertical text top to bottom.
 
+## More KFX toys
+
+- [Numeric Expressions](https://github.com/amanosatosi/libassmod/wiki/Numeric-Expressions): reuse duration-relative transforms and layout-based effects.
+- [Gradient Transitions and Contour Gradients](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients): animate a wipe instead of interpolating every pixel at once.
+- [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing): paint components, curves, holes and knockouts.
+- [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations): animate decoration geometry and paint.
+- [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates): `\1bsc`–`\10bsc` give every native ring its own flat waiting color.
+
 ## When the override block becomes an entire novel
 
 `\N` inside `{...}` is invisible. You can use it to separate pieces of a giant KFX block without producing another rendered line:
@@ -147,4 +155,4 @@ Put `\N` **outside** the braces when you want an actual line break.
 
 I'm not telling you to throw away your old VSFilterMod KFX and remake everything. A huge part of Mangetsu is letting those old templates live. The newer tags are just here so writing *new* KFX doesn't have to be such a pain.
 
-**Next:** [[All Tags|All-Tags]] · [[Other Stuff|Other-Stuff]] · [[Tags Good for Typesetting|Tags-for-Typesetting]]
+**Next:** [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff) · [Tags Good for Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting)

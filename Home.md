@@ -17,14 +17,28 @@ Because it's in one block, change font. Change size. Change text. Add colors. Gr
 
 | Page | What it's for |
 | --- | --- |
-| **[[Basics (Read First)|Basics]]** | Please read this first. Shared syntax, numbered borders, gradients, alpha, and the rules I don't want to repeat 200 times. |
-| **[[All Tags|All-Tags]]** | **Every implemented tag in one big reference.** Syntax, examples, what it does, and important limitations. |
-| **[[Tags Good for Typesetting|Tags-for-Typesetting]]** | Signs, boxes, gradients, curves, vertical/column layouts, phone UI, motion tracking, and other typesetting painkillers. |
-| **[[Tags Good for KFX|Tags-for-KFX]]** | Mainly inherited from VSFilterMod: movement, transforms, images, blending. Plus Mangetsu's extra KFX toys. |
-| **[[Other Stuff|Other-Stuff]]** | Features that don't fit neatly in those two lists. Furigana, native multiborders, karaoke extras, random outlines, and more. |
-| **[[Colorcoding]]** | Actor-based appearance defaults: stop copying every character's border settings into every dialogue line. |
+| **[Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics)** | Please read this first. Shared syntax, numbered borders, gradients, alpha, and the rules I don't want to repeat 200 times. |
+| **[All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags)** | **Every implemented tag in one big reference.** Syntax, examples, what it does, and important limitations. |
+| **[Tags Good for Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting)** | Signs, boxes, gradients, curves, vertical/column layouts, phone UI, motion tracking, and other typesetting painkillers. |
+| **[Tags Good for KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX)** | Mainly inherited from VSFilterMod: movement, transforms, images, blending. Plus Mangetsu's extra KFX toys. |
+| **[Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff)** | Features that don't fit neatly in those two lists. Furigana, native multiborders, karaoke extras, random outlines, and more. |
+| **[Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)** | Actor-based appearance defaults: stop copying every character's border settings into every dialogue line. |
 
-**Yes, things can appear in more than one recommendation page.** gradient for example. it is very useful for both typesetting and kfx. These are *shortcuts*, not exclusive feature categories. If you want the full details, go to [[All Tags|All-Tags]].
+**Yes, things can appear in more than one recommendation page.** gradient for example. it is very useful for both typesetting and kfx. These are *shortcuts*, not exclusive feature categories. If you want the full details, go to [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags).
+
+## New feature guides
+
+| Page | What it is for |
+| --- | --- |
+| **[Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing)** | Independent drawing components, holes, knockouts, and new curves. |
+| **[Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations)** | Independent underline and strikeout styling. |
+| **[Numeric Expressions](https://github.com/amanosatosi/libassmod/wiki/Numeric-Expressions)** | Reusable arithmetic and duration-relative effects. |
+| **[Gradient Transitions and Contour Gradients](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients)** | Sliding paint, wipe direction and border-thickness gradients. |
+| **[Perspective](https://github.com/amanosatosi/libassmod/wiki/Perspective)** | Editable four-corner perspective. |
+| **[Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins)** | Attachment-relative reading placement. |
+| **[Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions)** | Persistent extended style properties. |
+| **[Timed Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Timed-Colorcoding)** | Character appearances that change with video time. |
+| **[Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates)** | Column groups, padding, alignment and waiting outline colors. |
 
 ## Why bother?
 

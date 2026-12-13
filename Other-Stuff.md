@@ -1,10 +1,10 @@
 # Other Stuff
 
-[[Home]] · [[Basics (Read First)|Basics]] · [[All Tags|All-Tags]] · [[Typesetting|Tags-for-Typesetting]] · [[KFX|Tags-for-KFX]] · [[Colorcoding]]
+[Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [Typesetting](https://github.com/amanosatosi/libassmod/wiki/Tags-for-Typesetting) · [KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX) · [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)
 
 These are the features I couldn't cleanly put into just Typesetting or KFX. Not because they're less useful. Usually it's the opposite: I use some of this stuff everywhere and then forget which category I put it in. 💀
 
-If a tag is here and also on another page, that is intentional. [[All Tags|All-Tags]] has the exact arguments. This page is for finding the good shit without memorizing a hundred names.
+If a tag is here and also on another page, that is intentional. [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) has the exact arguments. This page is for finding the good shit without memorizing a hundred names.
 
 ## Furigana and gyaku-furigana
 
@@ -25,7 +25,8 @@ These are the most useful controls:
 | `\furi0` / `\furi1` | Turn automatic furigana parsing off/on |
 | `\furisN`, `\furisxN`, `\furisyN` | Reading size, including individual axes |
 | `\furifspN` | Space reading glyphs |
-| `\furipos(x,y)` | Nudge the reading |
+| `\furim(x,y)` | Attachment-relative reading margins (recommended) |
+| `\furipos(x,y)` | Legacy physical-axis fallback |
 | `\furiap0` / `\furiap1` | Extra automatic gap |
 | `\furiplaceauto1` | On exactly two visual lines, put normal readings outward |
 | `\furichangepos0/1/2` | Choose how much interline space the readings reserve |
@@ -55,11 +56,11 @@ If you want three outlines, make three native outlines. Not three cloned dialogu
 
 Layer 1 is ordinary `\bord`/`\3c`. Layers 2–10 extend outward. Each layer can have its own alpha, attached gradient, four-corner gradient, positioned color gradient, Gaussian blur, Polka paint, and other supported border paint.
 
-The confusing part is the numbering. `\2bs` controls **text outline 2**, while `\2bbs` controls **BS4 background-box ring 2**. Read [[Basics (Read First)|Basics]] before trying to memorize all the b's.
+The confusing part is the numbering. `\2bs` controls **text outline 2**, while `\2bbs` controls **BS4 background-box ring 2**. Read [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) before trying to memorize all the b's.
 
 ### Why `\3a` changes every border
 
-This is intentional and mostly for my own workflow. If character styling comes from [[Colorcoding]] and I want a thought-dialogue line to have transparent outlines, I don't want to type ten alpha tags or create a separate ASS Style.
+This is intentional and mostly for my own workflow. If character styling comes from [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding) and I want a thought-dialogue line to have transparent outlines, I don't want to type ten alpha tags or create a separate ASS Style.
 
 ```ass
 {\i1\3a&H80&}I was thinking about that...
@@ -88,7 +89,7 @@ Ordinary `\k`/`\kf`/`\ko` are still there. Mangetsu adds two useful things: **wa
 
 I mostly wanted `\kO` for normal dialogue-style reveals, not just singing. A segment stays completely invisible until its scheduled start, then appears instantly. **Do not confuse `\kO` with `\ko`.** Yes, one uppercase letter changes everything.
 
-The special waiting outline is only for border 1. It doesn't secretly create ten separate waiting-outline channels.
+Flat waiting colors are available on all ten rings with `\1bsc`–`\10bsc`; ring 1 aliases `\3sc`. Rich waiting gradients remain first-ring-only. See [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates).
 
 ## Random outlines and ordinary shaking
 
@@ -120,6 +121,10 @@ If you want the **whole subtitle** to shake rather than its outline points, use 
 
 `\tan` and `\ta` aren't the same thing. `\tan` affects the overall text alignment; `\ta` controls each logical line. `\wtan` is for the deformed block from `\distort`, including multiple lines.
 
+## More useful defaults and layout controls
+
+See [Style Extensions](https://github.com/amanosatosi/libassmod/wiki/Style-Extensions) for reusable style properties, [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins) for reading placement and [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations) for underline/strikeout geometry. Logical-line `\ta` now persists across subsequent lines until changed; see [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates).
+
 ## Some smaller but genuinely useful conveniences
 
 **Named colors.** `$white`, `$shiro`, `$siro`, `$black`, `$kuro` work in supported color arguments. I added them because sometimes I just don't want to open the color picker.
@@ -136,4 +141,4 @@ If you want the **whole subtitle** to shake rather than its outline points, use 
 
 **VSFilterMod inline `\lua` is not implemented.** Editor-side Automation scripts generating ASS are a completely different thing.
 
-That's it. No need to make these tags exclusive to one category. If you need to use Polka dots on a karaoke line or furigana on a typeset sign, go ahead. [[All Tags|All-Tags]] is the full reference.
+That's it. No need to make these tags exclusive to one category. If you need to use Polka dots on a karaoke line or furigana on a typeset sign, go ahead. [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) is the full reference.

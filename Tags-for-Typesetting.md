@@ -1,12 +1,12 @@
 # Tags Good for Typesetting
 
-[[Home]] · [[Basics (Read First)|Basics]] · [[All Tags|All-Tags]] · [[KFX|Tags-for-KFX]] · [[Other Stuff|Other-Stuff]] · [[Colorcoding]]
+[Home](https://github.com/amanosatosi/libassmod/wiki/Home) · [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics) · [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) · [KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX) · [Other Stuff](https://github.com/amanosatosi/libassmod/wiki/Other-Stuff) · [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding)
 
 Typesetting is where a subtitle editor starts looking suspiciously like a graphic design app. You just wanted to put a sign on a wall. Now you're drawing three boxes, copying five dialogue events, and fighting the outline every time you change the font.
 
 yeah. no. that's why most of these exist.
 
-This page is **what I'd actually reach for while typesetting**. It isn't a list of every option. If you need every argument and weird reset rule, that's [[All Tags|All-Tags]]. And yes, a lot of these are good for KFX too.
+This page is **what I'd actually reach for while typesetting**. It isn't a list of every option. If you need every argument and weird reset rule, that's [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags). And yes, a lot of these are good for KFX too.
 
 ## Start with BS4 boxes
 
@@ -66,7 +66,7 @@ When you want the complete outline stack to look transparent, `\3a` affects all 
 {\3a&H80&\2ba&H20&}Most outlines soft, second outline stronger
 ```
 
-This is particularly good with [[Colorcoding]], where actor metadata can define the whole stack once. I would rather write one `\3a` than create seventeen almost-identical styles for thought dialogue.
+This is particularly good with [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding), where actor metadata can define the whole stack once. I would rather write one `\3a` than create seventeen almost-identical styles for thought dialogue.
 
 And if you want sharp geometric outlines on signs, try `\bs5`. It changes how active borders are shaped; it doesn't delete the multi-border system.
 
@@ -83,7 +83,7 @@ Base text first, normal furigana second, optional gyaku-furigana third. You can 
 Some tags you'll probably need:
 
 - `\furis45`: make the reading 45% of the base size.
-- `\furipos(0,3)`: adjust reading placement.
+- `\furim(0,3)`: add distance from the base on its attachment side. See [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins); `\furipos` remains a legacy fallback.
 - `\furichangepos0/1/2`: choose how much room the readings reserve between lines.
 - `\furistyle2`: fit long readings to the base instead of letting them overhang.
 - `\furiplaceauto1`: on exactly two lines, put normal furigana outward.
@@ -123,13 +123,22 @@ Text follows a vector path **after normal shaping**. That matters when a glyph c
 
 `\vtype` chooses the spacing policy, `\vdir` chooses whether new columns go left or right, `\vsp` spaces units, and `\vcolsp` spaces columns. `\N` starts another column. The Japanese, Latin, and Myanmar spacing choices aren't the same, because their writing systems aren't the same.
 
-### Semantic columns: `\col1`
+### Semantic columns: `\col1`–`\col10`
 
 ```ass
 {\col1}HP|504\NMP|80\NAttack|1200{\col0}
 ```
 
 The `|` marks columns; `\N` makes a new row. `\colan` aligns a column and `\colsp` adds spacing. Handy for game UI and status screens where you don't want to count spaces manually. **Karaoke timing is ignored** in this mode; use normal text if you need timed syllables.
+
+Each numbered column group shares cell widths across currently active events, independently of other groups. See [Layout and Karaoke Updates](https://github.com/amanosatosi/libassmod/wiki/Layout-and-Karaoke-Updates) for grouped columns, four-sided box padding and persistent line alignment.
+
+## New typesetting tools
+
+- [Modern Drawing](https://github.com/amanosatosi/libassmod/wiki/Modern-Drawing): independent paint components, quadratic curves, arcs, holes and pixel knockouts.
+- [Perspective](https://github.com/amanosatosi/libassmod/wiki/Perspective): `\mpersp` pins editable text to four corners.
+- [Advanced Decorations](https://github.com/amanosatosi/libassmod/wiki/Advanced-Decorations): independent underline and strikeout thickness, padding, paint, and layers.
+- [Gradient Transitions and Contour Gradients](https://github.com/amanosatosi/libassmod/wiki/Gradient-Transitions-and-Contour-Gradients): paint through border thickness or wipe between gradients.
 
 ## Motion tracking that doesn't produce 300 dialogue events
 
@@ -141,7 +150,7 @@ This is one of the reasons I kept adding tags even when I said I'd stop.
 
 `\pos` inside `\t` can animate; `\scale` resizes the whole local object; `\clippos` moves the clip without rewriting all its points; `\clips` resizes it. Combine those with editor-side motion metadata and one override block can describe tracking that used to take hundreds of subtitle lines.
 
-And in relative coordinates, **Y `~+` means up**. X `~+` means right. That's intentional. The renderer can handle its own upside-down screen coordinates. See [[Basics (Read First)|Basics]].
+And in relative coordinates, **Y `~+` means up**. X `~+` means right. That's intentional. The renderer can handle its own upside-down screen coordinates. See [Basics (Read First)](https://github.com/amanosatosi/libassmod/wiki/Basics).
 
 ## Warp it, don't manually drag every corner
 
@@ -161,7 +170,7 @@ Six-value `\distort` came from VSFilterMod. Eight-value `\distort` gives you all
 {\chatmode2\msgtitle(Miku)\msgm(Miku)}|Miku:\NWhere are you?||Still there?||Yurf:\NI'm here|
 ```
 
-There are explicit `\msg` messages, lazy pipe syntax, and `\ta`-based side selection. You can style the bubbles, set reveal times, and show sent/read marks. See [[All Tags|All-Tags]] for the actual controls.
+There are explicit `\msg` messages, lazy pipe syntax, and `\ta`-based side selection. You can style the bubbles, set reveal times, and show sent/read marks. See [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags) for the actual controls.
 
 **Native scrolling:** `\scroll` moves measured rows through a viewport; `\scroll0` keeps following content fixed. Good for credits, fake feeds, and messages without making a separate dialogue event for every scroll frame.
 
@@ -177,4 +186,4 @@ There are explicit `\msg` messages, lazy pipe syntax, and `\ta`-based side selec
 
 **A few smaller ones:** `\5c`/`\5a` color underlines independently, `\fad` can fade to or from a color, `\fsc` is soft glyph scale while `\scale` scales the whole local object, and `$shiro`/`$kuro` save you from reaching for the color picker yet again.
 
-That's the shortlist. If you need exact syntax or want to know which gradients belong to which border, use [[All Tags|All-Tags]]. For KFX movement tags, go to [[Tags Good for KFX|Tags-for-KFX]].
+That's the shortlist. If you need exact syntax or want to know which gradients belong to which border, use [All Tags](https://github.com/amanosatosi/libassmod/wiki/All-Tags). For KFX movement tags, go to [Tags Good for KFX](https://github.com/amanosatosi/libassmod/wiki/Tags-for-KFX).
