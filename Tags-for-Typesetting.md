@@ -30,52 +30,13 @@ The box follows the event's geometry, including rotation and supported distortio
 
 Also: `\2bgrd` is the second *text* outline. `\2bbgrd` is the second *box* border. Yes, I managed to make one letter matter this much. 🗿
 
-## Gradients, because plain color isn't always enough
-
-Three gradient systems. Different jobs. And `\pgrdalpha` is the alpha counterpart of positioned gradients, not a fourth system.
-
-| Want to... | Use |
-| --- | --- |
-| Color four corners | `\vc` / `\va` |
-| Have a gradient follow the rendered text | `\grd` / `\1gra` and numbered variants |
-| Keep the colors fixed on the video frame | `\pgrd` / `\Npgrd` / `\Nbpgrd` |
-
-```ass
-{\1grd(45,&H0000FF&,50%,&H00FF00&,&HFF0000&)}Attached multistop gradient
-{\bs4\boxp14\4pgrd(100,100,1100,620,0,$white,$black)}Positioned box color
-{\bord4\2bs5\3bs4\pgrdalpha(100,100,1100,620,90,$0,$255)}One fade across the entire text effect
-```
-
-`\pgrdalpha` is the positioned system's alpha version for the whole non-box effect: text, outlines, shadows and other eligible ink together.
-
-The difference between attached and positioned gradients is simple. Move text with an attached gradient and the color moves with it. Move text through `\pgrd` and the color field stays where you put it. **Unless you animate the field itself with `\t`, which is supported.** Its rectangle, angle, and stops can all change.
-
-`\pgrdalpha` doesn't fade the BS4 background or chat-bubble background. That's useful when you want the letters to disappear but keep the sign or panel behind them.
-
-## Native borders, finally without duplicate lines
-
-```ass
-{\bord2\3c&HFFFFFF&\2bs5\2bc&H404040&\3bs3\3bc&H000000&}Three borders, one event
-```
-
-You get **ten outline layers**, each with its own thickness, color, alpha, blur, and gradient options. Extra layers grow outward, not under one another. They can even have their own Polka dots or color cycling.
-
-When you want the complete outline stack to look transparent, `\3a` affects all ten borders. When only one ring should change, use `\Nba`:
-
-```ass
-{\3a&H80&\2ba&H20&}Most outlines soft, second outline stronger
-```
-
-This is particularly good with [Colorcoding](https://github.com/amanosatosi/libassmod/wiki/Colorcoding), where actor metadata can define the whole stack once. I would rather write one `\3a` than create seventeen almost-identical styles for thought dialogue.
-
-And if you want sharp geometric outlines on signs, try `\bs5`. It changes how active borders are shaped; it doesn't delete the multi-border system.
-
 ## Furigana: stop making a second line for every reading
 
+<img width="603" height="207" alt="image" src="https://github.com/user-attachments/assets/79eab7ea-e98a-4154-a920-11eb783ac0a3" />
+
+
 ```ass
-<明日|あした>また会う
-<漢字|かんじ|KANJI>
-<shinryuu|ရျှင်းလျှူး|နတ်နဂါး>
+{\an5\fs120}<明日|あした>また会う <漢字|かんじ|KANJI> <shinryuu|ရျှင်းလျှူး|နတ်နဂါး>
 ```
 
 Base text first, normal furigana second, optional gyaku-furigana third. You can use Japanese, Burmese, and other languages; the feature isn't locked to one writing system.
