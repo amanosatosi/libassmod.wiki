@@ -43,19 +43,44 @@ Base text first, normal furigana second, optional gyaku-furigana third. You can 
 
 Some tags you'll probably need:
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/09538dca-eb8e-469f-9ffe-53aa977b09b6" />
+
+```ass
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\pos(300,188)}\furis function
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\pos(300,363)\fsc70\fn源柔ゴシックXP Bold}\furim function
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fsc70\fn源柔ゴシックXP Bold\pos(300,537)}\furistyle2 function
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fn源柔ゴシックXP Bold\fsc70\pos(300,685)}\furiplaceauto1 function
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fn源柔ゴシックXP Bold\fsc50\pos(1050,685)\furiplaceauto1}<turned|てすと> it\N<on|てすと>
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\pos(915,188)}<normal|futsuu> {\furis70}<bigger|hmm>
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\pos(921,363)\fn源柔ゴシックXP Bold}<普通|normal|futsuu> {\furim(0,-10)}<near|うむ|hmm> {\furim(0,10)}<far|うむ|hmm>
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fn源柔ゴシックXP Bold\furistyle2\pos(939,537)}<難|むずか>しい {\furistyle1}<難|むずか>しい 
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fn源柔ゴシックXP Bold\fsc50\pos(816,685)}<turned|てすと> it\N<off|てすと>
+Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,{\fn源柔ゴシックXP Bold\fsc50\pos(1050,685)\furiplaceauto1}<turned|てすと> it\N<on|てすと>
+```
+
+
 - `\furis45`: make the reading 45% of the base size.
-- `\furim(0,3)`: add distance from the base on its attachment side. See [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins); `\furipos` remains a legacy fallback.
+- `\furim(0,3)`: add distance from the base on its attachment side. See [Furigana Margins](https://github.com/amanosatosi/libassmod/wiki/Furigana-Margins); `\furipos` only works for one size so don't use it anymore.
 - `\furichangepos0/1/2`: choose how much room the readings reserve between lines.
 - `\furistyle2`: fit long readings to the base instead of letting them overhang.
 - `\furiplaceauto1`: on exactly two lines, put normal furigana outward.
 
+
+<img width="623" height="285" alt="image" src="https://github.com/user-attachments/assets/38fc29d2-3fa6-461e-b117-f6554709f644" />
+
+
 ```ass
-{\an8\furichangepos2}<上段|じょうだん>\N<下段|げだん>
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an2\furichangepos0\pos(328,542)}<testing|てすと> till <the||ざ>\N<end|てすと|てすと>
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an2\furichangepos1\pos(551.67,542)}<testing|てすと> till <the||ざ>\N<end|てすと|てすと>
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an2\furichangepos2\pos(818.67,542)}<testing|てすと> till <the||ざ>\N<end|てすと|てすと>
 ```
 
-Mode 0 is my default: try not to move the base text unnecessarily. Mode 2 keeps complete reading bands separated while retaining the original base anchor. Mode 1 is the older placement behavior that can shift the base block.
+Mode 0 is default. try not to move the base text unnecessarily. Mode 2 keeps complete reading bands separated while retaining the original base anchor. Mode 1 is the older placement behavior that can shift the base block.
 
 **Vertical furigana works too.** `\vert1` puts normal reading on the physical right and gyaku-furigana on the physical left. Both run top to bottom. No duplicate manually rotated reading lines.
+
+<img width="189" height="139" alt="image" src="https://github.com/user-attachments/assets/14662053-3161-4f99-b47e-733a0ecb33e3" />
+
 
 ```ass
 {\an5\vert1}<漢字|かんじ|カンジ>\N<世界|せかい>
@@ -67,6 +92,9 @@ Three different layout tools. Don't make them do each other's jobs.
 
 ### Curved text: `\ct`
 
+<img width="244" height="130" alt="image" src="https://github.com/user-attachments/assets/a46ac442-edce-4461-89af-1f063c5177c8" />
+
+
 ```ass
 {\an5\pos(960,540)\ctan5\ct(m -400 0 b -250 -180 250 -180 400 0)}CURVED TEXT
 ```
@@ -77,17 +105,24 @@ Text follows a vector path **after normal shaping**. That matters when a glyph c
 
 ### Native vertical text: `\vert1`
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/1aea34f8-8306-4f31-b8a2-b869239ed855" />
+
+
 ```ass
-{\an5\vert1\vtype1}日本語です。\N「縦書き」
-{\an5\vert1\vtype3}မြန်မာနိုင်ငံ
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an5\vert1\pos(680,358.67)}日本語です。\N「縦書き」
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an5\vert1\pos(430.67,361.33)}မြန်မာစာလဲရတယ်ဟေ့
+Dialogue: 0,0:00:00.00,0:00:11.00,Default,,0,0,0,,{\an5\vert1\pos(948,380)}english vertical
 ```
 
-`\vtype` chooses the spacing policy, `\vdir` chooses whether new columns go left or right, `\vsp` spaces units, and `\vcolsp` spaces columns. `\N` starts another column. The Japanese, Latin, and Myanmar spacing choices aren't the same, because their writing systems aren't the same.
+`\vdir` chooses whether new columns go left or right, `\vsp` spaces units, and `\vcolsp` spaces columns. `\N` starts another column. The Japanese, Latin, and Myanmar spacing choices aren't the same, because their writing systems aren't the same.
 
 ### Semantic columns: `\col1`–`\col10`
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/edab7760-0479-4cab-9817-e4ada03d25de" />
+
+
 ```ass
-{\col1}HP|504\NMP|80\NAttack|1200{\col0}
+{\an5\fs40\pos(640,300)\col1}\N{\colan5\colsp20}NAME|{\colan5\colsp20}RACE|{\colan5}JOB\NYulius|Human|Spirit Knight\NEmilia|Half-Elf|Spirit User\NClaudia|Human|idol\N\N\N{\colan4\col2}Name|{\colan6}yulius yuukulius\NRace|Human\NJob|Spirit Knight\NLevel|17\NHP|504 / 800\NMP|80 / 120\NCondition|Healthy\N{\col0}
 ```
 
 The `|` marks columns; `\N` makes a new row. `\colan` aligns a column and `\colsp` adds spacing. Handy for game UI and status screens where you don't want to count spaces manually. **Karaoke timing is ignored** in this mode; use normal text if you need timed syllables.
@@ -140,6 +175,9 @@ There are explicit `\msg` messages, lazy pipe syntax, and `\ta`-based side selec
 ```
 
 **Polka:** no, not that ringmaster. Dots inside your text, controlled with `\polc`, `\pols`, `\polsp`, and `\zpol`. Additional text-border layers have `\Nbpc`, `\Nbps`, and `\Nbsp`.
+
+<img width="337" height="133" alt="image" src="https://github.com/user-attachments/assets/a9aa8aed-5c86-4400-9efb-b6156cb2f600" />
+
 
 ```ass
 {\c&HFFFFFF&\polc&HFF80C0&\pols8\polsp20}POLKA
